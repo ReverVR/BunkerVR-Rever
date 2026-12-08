@@ -1,0 +1,130 @@
+{
+  "upstream": {
+    "repo": "https://github.com/Bateau01/BUNKER-VR",
+    "tag": "v1.0.0",
+    "version": "1.00-R26MV",
+    "commit": "b986a1d662f397615e166ae966d4859fa4eb4c94"
+  },
+  "edition": "steam",
+  "game_exe_sha256": "0ff4a67d332fe8490f69d3a8219bacef120195729a7fcd62b1399455256ae519",
+  "author_sha256": {
+    "bunker_vr.dll": "bb2694a1259baf5d132b9a5ef5c37dee27f2af5f113e2968bad0deac771e5c22",
+    "bunker_vr_injector.exe": "e822620e1897242873fc0d2f61dded512b27487f3013243b2a3db79b1fec9c51"
+  },
+  "source_tree_sha256": "367cc38e814d89c143368baf458a61748ceb1368d0183da99d67b62921686bd3",
+  "own_sha256": {
+    "bunker_vr.dll": "f875cec3903bc90393208ad703f704a119ec772a88733f0cfa0563c467f55b94",
+    "bunker_vr_injector.exe": "5a8fbc9af8b2fea15ceb2a193de13246a966455e6754fc989e1fea66f2939527"
+  },
+  "evex": {
+    "bunker_vr.dll": {
+      "instructions": 626435,
+      "evex": 0,
+      "zmm": 0,
+      "kmask": 0,
+      "objdump_rc": 0
+    },
+    "bunker_vr_injector.exe": {
+      "instructions": 34797,
+      "evex": 0,
+      "zmm": 0,
+      "kmask": 0,
+      "objdump_rc": 0
+    }
+  },
+  "march": "x86-64-v3",
+  "compile_flags": [
+    "--target=x86_64-pc-windows-msvc",
+    "-march=x86-64-v3",
+    "-mno-avx512f",
+    "-O2",
+    "-g",
+    "-gcodeview",
+    "-fms-runtime-lib=static",
+    "-DNDEBUG",
+    "-DNOMINMAX",
+    "-D_CRT_SECURE_NO_WARNINGS",
+    "-D_CRT_NONSTDC_NO_WARNINGS",
+    "-I",
+    "bunker_vr_src\\source",
+    "-I",
+    "bunker_vr_src\\third_party\\openxr",
+    "-I",
+    "bunker_vr_src\\third_party\\minhook\\include",
+    "-include",
+    "bunker_vr_rever\\msvc_compat\\rever_msvc_compat.h",
+    "-ffile-prefix-map=bunker_vr_src=bunker_vr_src",
+    "-ffile-prefix-map=bunker_vr_rever=bunker_vr_rever"
+  ],
+  "link_flags": [
+    "--target=x86_64-pc-windows-msvc",
+    "-fuse-ld=lld",
+    "-fms-runtime-lib=static",
+    "-g",
+    "-Wl,/DEBUG",
+    "-Wl,/PDBALTPATH:%_PDB%",
+    "-Wl,/OPT:REF",
+    "-Wl,/OPT:ICF",
+    "-Wl,/MANIFEST:NO",
+    "-Wl,/Brepro",
+    "-Wl,/NODEFAULTLIB:libucrt.lib",
+    "-Wl,/DEFAULTLIB:ucrt.lib"
+  ],
+  "dll_sources": [
+    "source/runtime.cpp",
+    "source/xr_runtime.cpp",
+    "source/xr_input.cpp",
+    "source/stereo_renderer.cpp",
+    "source/eye_resolve.cpp",
+    "source/texture_history.cpp",
+    "source/gui_hooks.cpp",
+    "source/native_audio.cpp",
+    "source/native_hands.cpp",
+    "source/native_mouse.cpp",
+    "source/native_physics.cpp",
+    "source/native_texture_budget.cpp",
+    "source/save_schema_probe.cpp",
+    "source/script_bridge.cpp",
+    "source/script_type_id.cpp",
+    "source/win_util.cpp",
+    "source/ammo_kernel/native_ammo_kernel.cpp",
+    "source/lifecycle.c",
+    "third_party/minhook/src/buffer.c",
+    "third_party/minhook/src/hook.c",
+    "third_party/minhook/src/trampoline.c",
+    "third_party/minhook/src/hde/hde64.c"
+  ],
+  "exe_sources": [
+    "source/launcher.cpp",
+    "source/win_util.cpp",
+    "source/startup_gate.cpp"
+  ],
+  "toolchain": "clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)",
+  "compile_seconds": {
+    "source/lifecycle.c": 0.8,
+    "source/native_mouse.cpp": 1.8,
+    "source/native_audio.cpp": 1.9,
+    "source/eye_resolve.cpp": 3.5,
+    "source/native_texture_budget.cpp": 1.8,
+    "source/gui_hooks.cpp": 4.0,
+    "source/launcher.cpp": 4.4,
+    "source/ammo_kernel/native_ammo_kernel.cpp": 5.2,
+    "source/startup_gate.cpp": 0.8,
+    "source/save_schema_probe.cpp": 1.8,
+    "source/script_type_id.cpp": 1.7,
+    "source/texture_history.cpp": 1.6,
+    "source/win_util.cpp": 1.6,
+    "source/runtime.cpp": 5.4,
+    "third_party/minhook/src/buffer.c": 0.7,
+    "source/xr_input.cpp": 2.2,
+    "third_party/minhook/src/hde/hde64.c": 0.7,
+    "third_party/minhook/src/hook.c": 0.7,
+    "source/stereo_renderer.cpp": 3.2,
+    "third_party/minhook/src/trampoline.c": 0.9,
+    "source/xr_runtime.cpp": 2.2,
+    "source/native_hands.cpp": 9.2,
+    "source/script_bridge.cpp": 18.2,
+    "source/native_physics.cpp": 34.1
+  },
+  "built_at": "2026-12-04T21:26:15"
+}
